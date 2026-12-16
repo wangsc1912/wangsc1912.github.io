@@ -6,9 +6,43 @@
         ]
     },
     {
-        "group": "Graduate Students",
+        "group": "PhD Students",
         "people": [
-
+            {
+                "name": "Jiabo Li",
+                "affiliation": "Northwestern Polytechnic University",
+                "admission_year": "2023-"
+            }
+        ]
+    },
+    {
+        "group": "Master's Students",
+        "people": [
+            {
+                "name": "Jiaxin Zhu",
+                "affiliation": "Sun Yat-sen University",
+                "admission_year": "2025-"
+            },
+            {
+                "name": "Tianlei Luo",
+                "affiliation": "Nanchang University",
+                "admission_year": "2026-"
+            },
+            {
+                "name": "Bochen Yan",
+                "affiliation": "Shandong University",
+                "admission_year": "2026-"
+            },
+            {
+                "name": "Jingxi Yuan",
+                "affiliation": "Jilin University",
+                "admission_year": "2026-"
+            },
+            {
+                "name": "Zihua Zhu",
+                "affiliation": "Tianjin University",
+                "admission_year": "2026-"
+            }
         ]
     }
 ]

@@ -1,18 +1,22 @@
-import React from "react";
 import teachingData from "../../data/teaching.json";
+import PageHeader from "../PageHeader";
 import CourseItem from "./CourseItem";
 
-// TeachingPage: renders all courses using CourseItem
-const TeachingPage: React.FC = () => (
-    <>
-        <div className="max-w-3xl mx-auto">
-            <ul className="divide-y divide-gray-200">
-                {teachingData.map((course, idx) => (
-                    <CourseItem key={course.code + course.semester + idx} course={course} />
+function startYear(semester: string) {
+    return Number(semester.match(/\d{4}/)?.[0] ?? 0);
+}
+
+const courses = [...teachingData].sort((a, b) => startYear(b.semester) - startYear(a.semester));
+
+export default function TeachingPage() {
+    return (
+        <>
+            <PageHeader title="Teaching" />
+            <ul className="wrap page-content">
+                {courses.map(course => (
+                    <CourseItem key={course.name + course.semester} course={course} />
                 ))}
             </ul>
-        </div>
-    </>
-);
-
-export default TeachingPage;
+        </>
+    );
+}

@@ -1,64 +1,82 @@
 [
   {
-    "category": "TECHNICAL PROGRAM COMMITTEE ASSIGNEMENTS",
+    "category": "Technical Program Committees",
     "year": "2026",
     "content": "IEEE/ACM Design Automation Conference (DAC)"
   },
-
   {
-    "category": "TECHNICAL PROGRAM COMMITTEE ASSIGNEMENTS",
+    "category": "Technical Program Committees",
     "year": "2025/2026",
     "content": "ACM/IEEE International Conference on Computer-Aided Design (ICCAD)"
   },
   {
-    "category": "TECHNICAL PROGRAM COMMITTEE ASSIGNEMENTS",
+    "category": "Technical Program Committees",
     "year": "2026",
     "content": "IEEE International Conference on Computer Design (ICCD)"
   },
   {
-    "category": "TECHNICAL PROGRAM COMMITTEE ASSIGNEMENTS",
+    "category": "Technical Program Committees",
     "year": "2026",
-    "content": "ACM/IEEE International Conference on Computer-Aided Design (AICAS)"
+    "content": "IEEE International Conference on Artificial Intelligence Circuits and Systems (AICAS)"
   },
-  
   {
-    "category": "REVIWER FOR JOURNALS",
+    "category": "Journal Reviewing",
     "year": "",
     "content": "Nature"
   },
   {
-    "category": "REVIWER FOR JOURNALS",
+    "category": "Journal Reviewing",
     "year": "",
     "content": "Reports on Progress in Physics"
-  }, 
+  },
   {
-    "category": "REVIWER FOR JOURNALS",
+    "category": "Journal Reviewing",
     "year": "",
     "content": "Nature Communications"
   },
   {
-    "category": "REVIWER FOR JOURNALS",
+    "category": "Journal Reviewing",
+    "year": "",
+    "content": "IEEE Transactions on Circuits and Systems II: Express Briefs"
+  },
+  {
+    "category": "Journal Reviewing",
+    "year": "",
+    "content": "IEEE Electron Device Letters"
+  },
+  {
+    "category": "Journal Reviewing",
+    "year": "",
+    "content": "Advanced Functional Materials"
+  },
+  {
+    "category": "Journal Reviewing",
     "year": "",
     "content": "CAAI Transactions on Intelligence Technology"
-  }, 
+  },
   {
-    "category": "REVIWER FOR JOURNALS",
+    "category": "Journal Reviewing",
     "year": "",
     "content": "Frontiers in Electronics"
   },
   {
-    "category": "REVIWER FOR JOURNALS",
-    "year": "",
-    "content": "Scientific Reports"
-  },
-  {
-    "category": "REVIWER FOR JOURNALS",
+    "category": "Journal Reviewing",
     "year": "",
     "content": "Microelectronics Journal"
   },
   {
-    "category": "SESSION CHAIR",
+    "category": "Journal Reviewing",
+    "year": "",
+    "content": "Scientific Reports"
+  },
+  {
+    "category": "Session Chair",
     "year": "2025",
     "content": "IEEE/ACM International Conference on Computer-aided Design (ICCAD)"
+  },
+  {
+    "category": "Session Chair",
+    "year": "2026",
+    "content": "IEEE International Conference on Computer Design (ICCD)"
   }
 ]

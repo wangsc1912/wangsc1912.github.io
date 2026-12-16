@@ -1,15 +1,178 @@
 @import "tailwindcss";
 
-.bitcount-single {
-  font-family: "Bitcount Single", system-ui;
-  font-optical-sizing: auto;
-  font-style: normal;
+:root {
+    --ink: #1C2F29;
+    --muted: #4E5D56;
+    --green: #275B48;
+    --ice: #98DED7;
+    --ice-light: color-mix(in srgb, var(--ice) 27%, white);
+    --line: #DFE3DA;
+    --paper: #F6F5ED;
+    --header-bg: #FDFCF8;
+    --header: 78px;
+    --gutter: clamp(24px, 6.5vw, 104px);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: white;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
 
-.nd-blue {
-  color: #0c2340;
+html { scroll-padding-top: calc(var(--header) + 16px); }
+#root { display: flex; flex-direction: column; min-height: 100svh; }
+main { flex: 1; }
+button, select { cursor: pointer; }
+::selection { color: var(--ink); background: var(--ice); }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
+a { transition: color .18s, background-color .18s, border-color .18s; }
+.wrap { width: min(1180px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.2; }
+h1, h2 { font-weight: 680; letter-spacing: -.04em; }
+h2 { font-size: clamp(28px, 2.6vw, 36px); }
+h3 { font-size: 20px; font-weight: 630; letter-spacing: -.025em; }
+p { color: var(--muted); line-height: 1.7; }
+strong { color: var(--ink); font-weight: 600; }
+.prose p + p { margin-top: 1em; }
+.prose a, .text-link { color: var(--green); font-weight: 550; }
+.text-link { display: inline-flex; align-items: center; gap: 9px; }
+.text-link:hover, .prose a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.text-link svg { flex-shrink: 0; }
+
+/* Shared navigation */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--header-bg);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+}
+.header-inner, .navigation, .brand, .github { display: flex; align-items: center; }
+.header-inner { height: calc(var(--header) - 1px); justify-content: space-between; }
+.brand {
+    width: fit-content;
+    gap: .36em;
+    font-size: 24px;
+    white-space: nowrap;
+}
+.brand img { width: 1.5em; }
+.wordmark {
+    color: #17533F;
+    font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -.035em;
+}
+.wordmark > span { color: var(--ink); font-weight: 400; }
+.navigation { gap: clamp(22px, 3vw, 43px); height: 100%; }
+.navigation > a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--ink);
+    letter-spacing: -.012em;
+}
+.navigation a:is(:hover, .active) { color: var(--green); }
+.navigation .active::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: var(--green);
+}
+.github::before {
+    content: "";
+    height: 22px;
+    margin-right: clamp(22px, 2.7vw, 38px);
+    border-left: 1px solid var(--line);
+}
+.github:hover { opacity: .7; }
+.github span, .menu-toggle { display: none; }
+
+/* Page titles and footer */
+.page-heading { background: var(--paper); border-bottom: 1px solid var(--line); }
+.page-heading .wrap, .footer-inner {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    justify-content: space-between;
+}
+.page-heading .wrap { padding-block: clamp(38px, 4.6vw, 62px); }
+.page-heading h1 { font-size: clamp(40px, 4.5vw, 60px); }
+.page-content { padding-block: clamp(36px, 4.5vw, 60px) clamp(52px, 6vw, 88px); }
+.site-footer { border-top: 1px solid var(--line); }
+.footer-inner { padding-block: 38px; }
+.site-footer .brand { font-size: 20px; margin-bottom: 6px; }
+.site-footer p { font-size: 13px; }
+.site-stats {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.site-stats strong { margin-left: 3px; }
+
+@media (max-width: 860px) {
+    :root { --header: 66px; --gutter: 5vw; }
+    .brand { font-size: 21px; }
+    .menu-toggle { display: grid; place-items: center; margin-right: -8px; width: 44px; height: 44px; }
+    .navigation {
+        display: none;
+        position: absolute;
+        inset: 100% 0 auto;
+        padding: 10px var(--gutter) 20px;
+        background: var(--header-bg);
+        border-block: 1px solid var(--line);
+        box-shadow: 0 16px 22px #19352e0d;
+        max-height: calc(100dvh - var(--header));
+        overflow: auto;
+        height: auto;
+    }
+    .navigation.is-open { display: block; }
+    .navigation > a { height: 48px; gap: 10px; }
+    .navigation .active { font-weight: 650; }
+    .navigation .active::after, .github::before { display: none; }
+    .github span { display: block; }
+    .github img { width: 19px; }
+    .footer-inner { align-items: start; flex-direction: column; gap: 16px; }
 }
 
-.nd-gold {
-  color: #ae9142;
+@media (max-width: 600px) {
+    .page-heading .wrap { flex-direction: column; align-items: start; gap: 12px; padding-block: 32px; }
+    .page-heading .text-link { font-size: 15px; }
+}
+
+/* Member groups, courses and academic service */
+.record-section {
+    display: grid;
+    grid-template-columns: 28% 1fr;
+    gap: 5%;
+    padding-block: 38px;
+    border-top: 1px solid var(--line);
+}
+.record-section:first-child { border: 0; padding-top: 0; }
+.record-section:last-child { padding-bottom: 0; }
+.record-section h2 { font-size: clamp(22px, 1.9vw, 27px); letter-spacing: -.025em; }
+.course { grid-template-columns: 20% 1fr; }
+.course > span, .services span { color: var(--green); font-variant-numeric: tabular-nums; font-weight: 550; }
+.course > span { font-size: 18px; }
+.course p { margin-top: 10px; }
+.services { color: var(--muted); display: grid; gap: 16px; }
+.services li { display: flex; gap: 16px; }
+.services span { flex: 0 0 98px; }
+
+@media (max-width: 800px) {
+    .record-section { grid-template-columns: 1fr; gap: 24px; padding-block: 30px; }
+    .course { gap: 9px; }
+    .course > span, .services span { font-size: 15px; }
+    .services span { flex-basis: 84px; }
+    .services li { gap: 10px; }
+}
+@media (max-width: 480px) {
+    .services li { display: block; }
+    .services span { display: block; margin-bottom: 4px; }
 }

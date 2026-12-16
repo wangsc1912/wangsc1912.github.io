@@ -1,17 +1,12 @@
-import React from "react";
 import IntroSection from "./IntroSection";
 import RecruitmentSection from "./RecruitmentSection";
+import "./home.css";
 
-const HomePage: React.FC = () => (
-    <div>
-        <div>
+export default function HomePage() {
+    return (
+        <>
             <IntroSection />
-        </div>
-        <div>
             <RecruitmentSection />
-        </div>
-
-    </div>
-);
-
-export default HomePage;
+        </>
+    );
+}

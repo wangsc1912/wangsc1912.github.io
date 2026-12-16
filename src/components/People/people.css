@@ -1,0 +1,30 @@
+.director {
+    display: grid;
+    grid-template-columns: min(22%, 220px) 1fr;
+    gap: 20px 5%;
+    margin-bottom: 48px;
+}
+.director img { grid-row: span 2; width: 100%; border-radius: 12px; }
+.director h2 { margin-block: 4px 12px; font-size: clamp(27px, 2.5vw, 34px); }
+.director .role { font-weight: 550; color: var(--green); font-size: 15px; }
+.director .prose [lang] { font-size: 15px; line-height: 1.95; }
+.members { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.person { display: flex; align-items: start; gap: 16px; }
+.person img { width: 80px; height: 100px; object-fit: cover; border-radius: 8px; }
+.person h3 { margin-bottom: 6px; }
+.person p { font-size: 15px; }
+.person .period { color: var(--green); font-size: 14px; margin-top: 2px; }
+.subgroup { margin-top: 18px; }
+.subgroup > h3 { margin-bottom: 18px; }
+
+@media (max-width: 800px) {
+    .director { grid-template-columns: min(25%, 125px) 1fr; align-items: center; }
+    .director img { grid-row: auto; }
+    .director .prose { grid-column: 1 / -1; }
+}
+@media (max-width: 540px) {
+    .members { grid-template-columns: 1fr; gap: 24px; }
+    .director h2 { font-size: 22px; margin-bottom: 6px; }
+    .director .text-link { font-size: 14px; gap: 6px; }
+    .person h3 { font-size: 18px; }
+}

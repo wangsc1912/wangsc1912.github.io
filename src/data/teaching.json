@@ -14,5 +14,13 @@
         "semester": "2022/2023",
         "role": "Teaching Assistant",
         "place": "University of Hong Kong"
+    },
+    {
+        "code": "",
+        "name": "存储系统设计（Memory Systems Design）",
+        "level": "Graduate",
+        "semester": "2026",
+        "role": "Teaching",
+        "place": "Peking University"
     }
 ]

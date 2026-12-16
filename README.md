@@ -1,46 +1,49 @@
-# Shaocong Group Homepage
+# MINT Lab
 
-This is the homepage for Shaocong Group, built with React, TypeScript, and Vite.
+Memory as INTelligence Lab at Peking University Shenzhen Graduate School.
+The site uses React, TypeScript and Vite.
 
-The code for the old website is preserved in the [first commit](https://github.com/SCL-ND/scl-nd.github.io/tree/338d28c8e85528246ff6505e238ff4361854f59f) of this repository.
+## Updating the site
 
-## Data
+- Edit the research overview and openings in `src/components/Home/`.
+- Update people, teaching and service in the JSON files under `src/data/`.
+- Put images and downloads in `public/`.
 
-All lab data (news, people, projects, etc.) is stored in the `/src/data/` as JSON files.
+## Publications
 
-Images and files are located in the `public/`.
+Add articles and proceedings to `src/data/publications.bib` in any order. Both appear
+on one timeline, newest first. Set `date = {YYYY-MM-DD}` to the online publication
+date when available. For a conference paper with only a known proceedings month,
+use `date = {YYYY-MM}`. Keep `year` as the bibliographic year so a later issue year
+can be displayed alongside the venue.
+
+If `date` is missing, the page uses `year`, then `month` and `day` when known.
+Entries with the same date keep their file order. An explicit `url` takes priority over
+a `doi` link. Use `code` for the source repository, `#` for co-first authors and
+`*` for corresponding authors.
+
+## Development
+
+Use Node.js 22.18 or later for native TypeScript support in the tests.
+
+```sh
+npm ci
+npm run dev
+npm test
+npm run lint
+npm run build
+npm run preview
+```
 
 ## Deployment
 
-This repository is automatically deployed to GitHub Pages at: https://wangsc1912.github.io/
+Pushing to `main` runs the GitHub Pages workflow for [wangsc1912.github.io](https://wangsc1912.github.io/).
 
-Some external websites will be automatically redirected here:
+## Original site
+
+The design is based on the [original SCL website](https://github.com/SCL-ND/scl-nd.github.io/tree/338d28c8e85528246ff6505e238ff4361854f59f).
+The previous site documentation listed these redirects.
 
 - https://www3.nd.edu/~scl/
 - https://academicweb.nd.edu/scl/
 - https://academicweb.nd.edu/~scl/
-
-## Run
-
-1. Install dependencies:
-
-   ```
-   npm install
-   ```
-
-2. Start the development server:
-
-   ```
-   npm run dev
-   ```
-
-3. (Optional) Build for production:
-
-   ```
-   npm run build
-   ```
-
-4. (Optional) Preview the production build:
-   ```
-   npm run preview
-   ```
