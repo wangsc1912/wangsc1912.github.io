@@ -1,6 +1,6 @@
-# MINT Lab
+# COSINE Lab
 
-Memory as INTelligence Lab at Peking University Shenzhen Graduate School.
+Computing and Storage for Intelligence at Peking University Shenzhen Graduate School.
 The site uses React, TypeScript and Vite.
 
 ## Updating the site

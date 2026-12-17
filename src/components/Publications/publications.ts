@@ -18,12 +18,13 @@ function toPublication({ key, fields }: BibEntry) {
     const date = publicationDate(fields);
     const [year, month, day] = date.split("-");
     const shortDate = month ? months[Number(month) - 1] + (day ? " " + Number(day) : "") : year;
+    const shortDateZh = month ? Number(month) + "月" + (day ? Number(day) + "日" : "") : year;
     const authors = (fields.author ?? "").split(/\sand\s/i).filter(Boolean).map(author => {
         const [last, first] = author.split(/,\s*/);
         return first ? first + " " + last : last;
     });
     return {
-        key, date, shortDate, authors,
+        key, date, shortDate, shortDateZh, authors,
         year: year || "Undated",
         title: (fields.title || key).replaceAll("--", "–"),
         venue: fields.journal ?? fields.booktitle ?? fields.publisher,

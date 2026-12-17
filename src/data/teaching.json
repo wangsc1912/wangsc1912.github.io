@@ -1,26 +1,26 @@
 [
     {
         "code": "ELEC 3846",
-        "name": "Numerical methods and optimization",
-        "level": "Junior",
-        "semester": "Spring 2021",
-        "role": "Teaching Assistant",
-        "place": "University of Hong Kong"
+        "name": { "en": "Numerical methods and optimization", "zh": "数值方法与优化" },
+        "level": { "en": "Junior", "zh": "本科三年级" },
+        "semester": { "en": "Spring 2021", "zh": "2021 年春季" },
+        "role": { "en": "Teaching Assistant", "zh": "助教" },
+        "place": { "en": "University of Hong Kong", "zh": "香港大学" }
     },
     {
         "code": "ELEC 6049",
-        "name": "Digital System Design Techniques",
-        "level": "Graduate",
-        "semester": "2022/2023",
-        "role": "Teaching Assistant",
-        "place": "University of Hong Kong"
+        "name": { "en": "Digital System Design Techniques", "zh": "数字系统设计技术" },
+        "level": { "en": "Graduate", "zh": "研究生" },
+        "semester": { "en": "2022/2023", "zh": "2022–2023 学年" },
+        "role": { "en": "Teaching Assistant", "zh": "助教" },
+        "place": { "en": "University of Hong Kong", "zh": "香港大学" }
     },
     {
         "code": "",
-        "name": "存储系统设计（Memory Systems Design）",
-        "level": "Graduate",
-        "semester": "2026",
-        "role": "Teaching",
-        "place": "Peking University"
+        "name": { "en": "Memory Systems Design", "zh": "存储系统设计" },
+        "level": { "en": "Graduate", "zh": "研究生" },
+        "semester": { "en": "2026", "zh": "2026 年" },
+        "role": { "en": "Teaching", "zh": "主讲" },
+        "place": { "en": "Peking University", "zh": "北京大学" }
     }
 ]

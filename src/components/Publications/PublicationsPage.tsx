@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { useLanguage } from "../../i18n";
 import publicationsBib from "../../data/publications.bib?raw";
 import Icon from "../Icon";
 import PageHeader from "../PageHeader";
@@ -9,7 +10,12 @@ import "./publications.css";
 
 const papers = readPublications(publicationsBib);
 
+function yearLabel(year: string, zh: boolean) {
+    return zh && year === "Undated" ? "年份不详" : year;
+}
+
 function YearNav({ groups }: { groups: ReturnType<typeof publicationsByYear> }) {
+    const { zh } = useLanguage();
     const [active, setActive] = useState(groups[0][0]);
 
     useEffect(() => {
@@ -31,10 +37,10 @@ function YearNav({ groups }: { groups: ReturnType<typeof publicationsByYear> }) 
     }, [groups]);
 
     return (
-        <nav className="year-nav" aria-label="Publication year">
+        <nav className="year-nav" aria-label={zh ? "发表年份" : "Publication year"}>
             {groups.map(([year]) => (
-                <Link key={year} to={`/publications#year-${year}`} aria-current={active === year ? "location" : undefined}>
-                    {year}
+                <Link key={year} to={`#year-${year}`} aria-current={active === year ? "location" : undefined}>
+                    {yearLabel(year, zh)}
                 </Link>
             ))}
         </nav>
@@ -42,15 +48,16 @@ function YearNav({ groups }: { groups: ReturnType<typeof publicationsByYear> }) 
 }
 
 export default function PublicationsPage() {
+    const { zh, labels } = useLanguage();
     const [query, setQuery] = useState("");
     const groups = useMemo(() => publicationsByYear(papers, query), [query]);
 
     return (
         <>
-            <PageHeader title="Publications">
-                <a className="text-link" href="https://scholar.google.com/citations?user=NCj3MZoAAAAJ&hl=en"
+            <PageHeader title={labels.publications}>
+                <a className="text-link" href={`https://scholar.google.com/citations?user=NCj3MZoAAAAJ&hl=${zh ? "zh-CN" : "en"}`}
                     target="_blank" rel="noopener noreferrer">
-                    Full list on Google Scholar <Icon name="external" />
+                    {zh ? "更详细论文列表见 Google 学术" : "Full list on Google Scholar"} <Icon name="external" />
                 </a>
             </PageHeader>
             <div className="wrap page-content">
@@ -58,9 +65,12 @@ export default function PublicationsPage() {
                     <label className="paper-search">
                         <Icon name="search" size={19} />
                         <input type="search" value={query} onChange={event => setQuery(event.target.value)}
-                            aria-label="Search publications" placeholder="Search by title, author or venue" />
+                            aria-label={zh ? "搜索论文" : "Search publications"}
+                            placeholder={zh ? "按标题、作者、期刊或会议搜索" : "Search by title, author or venue"} />
                     </label>
-                    <p className="author-key"><b>#</b> Co-first author <b>*</b> Corresponding author</p>
+                    <p className="author-key">
+                        <b>#</b> {zh ? "共同第一作者" : "Co-first author"} <b>*</b> {zh ? "通讯作者" : "Corresponding author"}
+                    </p>
                 </div>
                 {groups.length > 0 ? (
                     <div className="publication-list">
@@ -68,7 +78,7 @@ export default function PublicationsPage() {
                         <div>
                             {groups.map(([year, entries]) => (
                                 <section className="paper-year" key={year} id={`year-${year}`}>
-                                    <h2>{year}</h2>
+                                    <h2>{yearLabel(year, zh)}</h2>
                                     <ul>
                                         {entries.map(paper => <PublicationItem key={paper.key} paper={paper} />)}
                                     </ul>
@@ -78,8 +88,8 @@ export default function PublicationsPage() {
                     </div>
                 ) : (
                     <p className="empty-results" role="status">
-                        No matching publications.{" "}
-                        <button className="text-link" onClick={() => setQuery("")}>Clear search</button>
+                        {zh ? "未找到匹配的论文。" : "No matching publications. "}
+                        <button className="text-link" onClick={() => setQuery("")}>{zh ? "清空搜索" : "Clear search"}</button>
                     </p>
                 )}
             </div>

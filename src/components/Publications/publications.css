@@ -42,7 +42,6 @@
 .authors { margin-block: 9px; font-size: 15px; }
 .authors sup { color: var(--green); font-weight: 700; }
 .paper-meta { gap: 8px 18px; flex-wrap: wrap; font-weight: 550; font-size: 15px; }
-.paper-meta .text-link { font-size: 14px; gap: 6px; }
 .empty-results { padding-block: 60px; text-align: center; }
 
 @media (max-width: 860px) {

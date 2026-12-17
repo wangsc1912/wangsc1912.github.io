@@ -1,46 +1,92 @@
 [
     {
         "group": "Postdoc Scholars",
-        "people": [
-
-        ]
+        "group_zh": "博士后",
+        "people": []
     },
     {
-        "group": "PhD Students",
+        "group": "Members",
+        "group_zh": "实验室成员",
         "people": [
+            {
+                "name": "Siqi Zheng",
+                "name_zh": "郑思琦",
+                "role": "Research Staff",
+                "image": "",
+                "education": {
+                    "bachelor": { "en": "Huazhong University of Science and Technology", "zh": "华中科技大学", "short": "Huazhong Univ. of Science and Technology" },
+                    "master": { "en": "Lancaster University", "zh": "兰卡斯特大学" }
+                },
+                "admission_year": ""
+            },
             {
                 "name": "Jiabo Li",
-                "affiliation": "Northwestern Polytechnic University",
+                "name_zh": "李佳波",
+                "role": "PhD Student",
+                "image": "",
+                "education": {
+                    "bachelor": { "en": "Northwestern Polytechnical University", "zh": "西北工业大学", "short": "Northwestern Polytechnical Univ." }
+                },
                 "admission_year": "2023-"
-            }
-        ]
-    },
-    {
-        "group": "Master's Students",
-        "people": [
+            },
             {
                 "name": "Jiaxin Zhu",
-                "affiliation": "Sun Yat-sen University",
+                "name_zh": "朱佳欣",
+                "role": "Master's Student",
+                "image": "/images/JiaxinZhu.jpg",
+                "education": {
+                    "bachelor": { "en": "Sun Yat-sen University", "zh": "中山大学" }
+                },
                 "admission_year": "2025-"
             },
             {
                 "name": "Tianlei Luo",
-                "affiliation": "Nanchang University",
+                "name_zh": "罗天磊",
+                "role": "Master's Student",
+                "image": "",
+                "education": {
+                    "bachelor": { "en": "Nanchang University", "zh": "南昌大学" }
+                },
                 "admission_year": "2026-"
             },
             {
                 "name": "Bochen Yan",
-                "affiliation": "Shandong University",
+                "name_zh": "颜博琛",
+                "role": "Master's Student",
+                "image": "",
+                "education": {
+                    "bachelor": { "en": "Shandong University", "zh": "山东大学" }
+                },
                 "admission_year": "2026-"
             },
             {
                 "name": "Jingxi Yuan",
-                "affiliation": "Jilin University",
+                "name_zh": "苑景熙",
+                "role": "Master's Student",
+                "image": "",
+                "education": {
+                    "bachelor": { "en": "Jilin University", "zh": "吉林大学" }
+                },
                 "admission_year": "2026-"
             },
             {
                 "name": "Zihua Zhu",
-                "affiliation": "Tianjin University",
+                "name_zh": "朱梓华",
+                "role": "Master's Student",
+                "image": "",
+                "education": {
+                    "bachelor": { "en": "Tianjin University", "zh": "天津大学" }
+                },
+                "admission_year": "2026-"
+            },
+            {
+                "name": "Yujun He",
+                "name_zh": "何昱君",
+                "role": "Intern",
+                "image": "",
+                "education": {
+                    "bachelor": { "en": "Southeast University", "zh": "东南大学", "short": "Southeast Univ." }
+                },
                 "admission_year": "2026-"
             }
         ]
